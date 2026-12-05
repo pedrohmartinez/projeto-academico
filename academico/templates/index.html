@@ -10,62 +10,72 @@
 <!-- CONTEUDO -->
 <section class="best-acad-area">
     <div class="container">
+        {% if matricula.aluno.foto_aluno %}
+
+        <img alt="" src="{{ matricula.aluno.foto_aluno.url }}">
+
+        {% else %}
+
+        <img alt="" src="{% static 'img/bg-img/avatar.png' %}">
+
+        {% endif %}
+
         {% if matriculas %}
-            <table class="table">
-                <thead>
-                    <tr>
-                        <th>Matrícula</th>
-                        <th>Nome do aluno</th>
-                        <th>Curso</th>
-                        <th>Ações</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    {% for matricula in matriculas %}
-                        <tr>
-                            <td>{{ matricula.matricula}}</td>
-                            <td>{{ matricula.aluno}}</td>
-                            <td>{{ matricula.curso}}</td>
-                            <td><a href="{% url 'edu' matricula.id %}">Visualizar</a></td>
-                        </tr>
-                    {% endfor %}
-                </tbody>
-                <tbody>
-                    {% if cursos %}
+        <table class="table">
+            <thead>
+                <tr>
+                    <th>Matrícula</th>
+                    <th>Nome do aluno</th>
+                    <th>Curso</th>
+                    <th>Ações</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for matricula in matriculas %}
+                <tr>
+                    <td>{{ matricula.matricula}}</td>
+                    <td>{{ matricula.aluno}}</td>
+                    <td>{{ matricula.curso}}</td>
+                    <td><a href="{% url 'edu' matricula.id %}">Visualizar</a></td>
+                </tr>
+                {% endfor %}
+            </tbody>
+            <tbody>
+                {% if cursos %}
 
-                    <h2>CURSOS</h2>
+                <h2>CURSOS</h2>
 
-                    <div class="row">
+                <div class="row">
 
-                        <div class="col-12 col-sm-6 col-lg-4">
+                    <div class="col-12 col-sm-6 col-lg-4">
 
-                            <div class="single-best-acad-area mb-30">
+                        <div class="single-best-acad-area mb-30">
 
-                                {% for curso in cursos %}
+                            {% for curso in cursos %}
 
-                                <div class="acad-content-left">
+                            <div class="acad-content-left">
 
-                                    <a href="{% url 'edu' curso.id %}">
+                                <a href="{% url 'edu' curso.id %}">
 
-                                        <h5>{{ curso.descricao }}</h5>
+                                    <h5>{{ curso.descricao }}</h5>
 
-                                    </a>
-
-                                </div>
-
-                                {% endfor %}
+                                </a>
 
                             </div>
+
+                            {% endfor %}
 
                         </div>
 
                     </div>
 
-                    {% endif %}
+                </div>
+
+                {% endif %}
 
 
-                </tbody>
-            </table>
+            </tbody>
+        </table>
         {% endif %}
     </div>
 </section>
